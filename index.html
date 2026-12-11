@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welkom bij De Pizzabakkers – met Memmie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1c4f9c;
+    --blue-dark: #153d7a;
+    --cream: #f7efe3;
+    --orange: #e0480f;
+    --orange-dark: #bf3c0b;
+    --white: #ffffff;
+    --display: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
+    --script: "Caveat", "Brush Script MT", cursive;
+    --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--body); font-weight: 300;
+    color: var(--blue); background: var(--cream);
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+
+  .topbar {
+    background: var(--blue); color: var(--white);
+    text-align: center; padding: 12px 16px; font-size: .95rem;
+  }
+  .topbar strong { font-weight: 600; }
+
+  .header {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 18px clamp(20px, 6vw, 80px); background: var(--cream);
+  }
+  .logo { height: 44px; width: auto; display: block; }
+  .progress-wrap { display: flex; align-items: center; gap: 12px; font-size: .9rem; }
+  .progress { width: 200px; height: 6px; background: rgba(28,79,156,.15); overflow: hidden; }
+  .progress > div { height: 100%; width: 0; background: var(--orange); transition: width .5s ease; }
+
+  .stage { flex: 1; padding: 0 clamp(12px, 4vw, 60px) 48px; display: flex; }
+  .scene {
+    flex: 1; max-width: 1100px; margin: 0 auto;
+    background: var(--blue); color: var(--white);
+    display: flex; align-items: flex-end; gap: 32px;
+    padding: 48px clamp(20px, 4vw, 56px) 0;
+    position: relative; overflow: hidden;
+  }
+  .scene::after {
+    content: ""; position: absolute; right: -120px; top: -120px; width: 340px; height: 340px;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,.12); pointer-events: none; z-index: 0;
+  }
+
+  .memmie { flex: 0 0 230px; position: relative; }
+  .memmie svg { width: 100%; height: auto; display: block; animation: bob 3.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .memmie-name {
+    position: absolute; left: -6px; top: 30px; transform: rotate(-8deg);
+    background: var(--orange); color: var(--white);
+    font-family: var(--script); font-size: 1.7rem; padding: 2px 14px 4px;
+  }
+
+  .eye { transform-origin: center; transform-box: fill-box; animation: blink 4.5s infinite; }
+  @keyframes blink { 0%,94%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  .mouth-open { opacity: 0; transform-origin: center; transform-box: fill-box; }
+  .talking .mouth-open { animation: talk .22s infinite alternate; }
+  .talking .mouth-closed { opacity: 0; }
+  @keyframes talk { from { opacity: 1; transform: scaleY(.4); } to { opacity: 1; transform: scaleY(1); } }
+  .wave { transform-origin: 176px 214px; animation: wave 2.6s ease-in-out infinite; }
+  @keyframes wave { 0%,60%,100% { transform: rotate(0); } 70% { transform: rotate(-12deg); } 80% { transform: rotate(6deg); } 90% { transform: rotate(-8deg); } }
+
+  .bubble {
+    position: relative; z-index: 2; flex: 1; max-width: 700px; align-self: center;
+    margin: 40px 0 56px;
+    background: var(--cream); color: var(--blue);
+    padding: 28px 30px 26px; min-height: 190px;
+  }
+  .bubble::before {
+    content: ""; position: absolute; left: -18px; bottom: 40px;
+    border-width: 14px 18px 14px 0; border-style: solid;
+    border-color: transparent var(--cream) transparent transparent;
+  }
+  .text { font-size: 1.22rem; line-height: 1.55; margin: 0 0 6px; min-height: 1.6em; white-space: pre-line; font-weight: 400; }
+  .text .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--orange); vertical-align: -3px; margin-left: 2px; animation: caret .8s infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  .extra { margin-top: 18px; }
+  .extra:empty { display: none; }
+  .fade-in { animation: fadeIn .45s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .actions:empty { display: none; }
+
+  button {
+    font: inherit; font-weight: 400; font-size: 1.05rem;
+    border: 2px solid var(--orange); border-radius: 0; padding: 12px 26px; cursor: pointer;
+    background: var(--orange); color: var(--white);
+    transition: background .15s, color .15s, transform .1s;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent; position: relative; z-index: 3;
+  }
+  button:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+  button:active { transform: scale(.98); }
+  button.secondary { background: var(--white); color: var(--blue); border-color: var(--blue); }
+  button.secondary:hover { background: var(--blue); color: var(--white); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+
+  input[type=text] {
+    font: inherit; font-size: 1.1rem; font-weight: 400; width: 100%;
+    padding: 13px 16px; border-radius: 0;
+    border: 2px solid var(--blue); background: var(--white); color: var(--blue); outline: none;
+  }
+  input[type=text]::placeholder { color: rgba(28,79,156,.45); }
+  input[type=text]:focus { border-color: var(--orange); }
+
+  .extra h3, .section-title { font-family: var(--display); font-weight: 400; letter-spacing: .4px; }
+  .story { background: var(--white); padding: 20px 22px; font-size: 1.02rem; line-height: 1.6; }
+  .story .section-title { font-size: 1.7rem; margin: 0 0 6px; }
+  .story p { margin: 0; }
+  .chapter-label { display: inline-block; background: var(--orange); color: var(--white); font-family: var(--display); font-size: .95rem; letter-spacing: .5px; padding: 2px 10px; margin-bottom: 8px; text-transform: lowercase; }
+  .chapter-card { background: var(--white); padding: 18px 22px; border-left: 6px solid var(--orange); }
+  .chapter-card .section-title { font-size: 2rem; margin: 0; line-height: 1.15; }
+  .photo { margin: 0; background: var(--white); padding: 10px 10px 8px; display: block; width: fit-content; max-width: 100%; }
+  .photo img { display: block; max-width: 100%; }
+  .photo.portrait img { height: 300px; width: auto; }
+  .photo.landscape img { width: 100%; max-height: 300px; object-fit: contain; }
+  .photo.logo-shot { padding: 18px 26px 10px; text-align: center; }
+  .photo.logo-shot img { height: 110px; width: auto; margin: 0 auto; }
+  .checklist { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+  .checklist li { padding-left: 30px; position: relative; }
+  .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; background: var(--orange); color: var(--white); font-size: .8rem; display: grid; place-items: center; }
+  .photo figcaption { font-size: .8rem; margin-top: 6px; opacity: .75; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .card { background: var(--white); padding: 18px 16px; border-top: 4px solid var(--orange); }
+  .card .icon { font-size: 1.6rem; }
+  .card h3 { margin: 8px 0 4px; font-size: 1.35rem; }
+  .card p { margin: 0; font-size: .92rem; line-height: 1.45; }
+
+  .chapters { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .chapters li {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--white); padding: 12px 16px; font-weight: 400;
+  }
+  .chapters li .num {
+    flex: 0 0 30px; height: 30px; display: grid; place-items: center;
+    font-family: var(--display); font-size: 1rem;
+    border: 2px solid var(--blue); color: var(--blue);
+  }
+  .chapters li.done .num { background: var(--orange); border-color: var(--orange); color: var(--white); }
+  .chapters li .tag { margin-left: auto; font-size: .8rem; opacity: .6; }
+
+  @media (max-width: 760px) {
+    .header { flex-direction: column; gap: 10px; }
+    .scene { flex-direction: column; align-items: stretch; padding-top: 28px; gap: 0; }
+    .memmie { width: 150px; flex: 0 0 auto; align-self: center; order: 2; }
+    .memmie-name { font-size: 1.3rem; top: 10px; }
+    .bubble { margin: 0; order: 1; flex: 0 0 auto; max-width: none; min-height: 0; }
+    .bubble::before { left: 50%; top: auto; bottom: -14px; transform: translateX(-50%);
+      border-width: 14px 14px 0 14px; border-color: var(--cream) transparent transparent transparent; }
+    .text { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar"><strong>Welkom in ons team!</strong></div>
+
+  <header class="header">
+    <img class="logo" src="logo.png" alt="De Pizzabakkers">
+    <div class="progress-wrap"><span>jouw introductie</span><div class="progress" aria-label="Voortgang"><div id="bar"></div></div></div>
+  </header>
+
+  <main class="stage">
+    <div class="scene">
+
+      <div class="memmie" id="memmie" aria-hidden="true">
+        <div class="memmie-name">Memmie</div>
+        <svg viewBox="0 0 230 270" xmlns="http://www.w3.org/2000/svg">
+          <path d="M52 118 Q44 52 115 46 Q186 52 178 118 L186 206 Q160 222 115 216 Q70 222 44 206 Z" fill="#f2cd68"/>
+          <path d="M60 140 Q58 190 66 206 M170 140 Q172 190 164 206" stroke="#dcae45" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M34 270 C34 214 66 194 115 194 C164 194 196 214 196 270 Z" fill="#f7efe3"/>
+          <path d="M40 236 H190 M36 256 H194" stroke="#1c4f9c" stroke-width="7" opacity=".9"/>
+          <rect x="102" y="166" width="26" height="32" rx="10" fill="#f4cba6"/>
+          <path d="M96 194 Q115 214 134 194" fill="#f4cba6"/>
+          <ellipse cx="115" cy="118" rx="52" ry="56" fill="#f8d6b6"/>
+          <circle cx="63" cy="134" r="4.5" fill="#e0480f"/>
+          <circle cx="167" cy="134" r="4.5" fill="#e0480f"/>
+          <path d="M60 116 Q58 60 115 58 Q172 60 170 116 Q160 88 132 80 Q122 100 92 102 Q72 104 60 116 Z" fill="#f2cd68"/>
+          <path d="M132 80 Q128 96 112 101 M150 88 Q158 98 164 110" stroke="#dcae45" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M84 110 Q93 105 102 109 M128 109 Q137 105 146 110" stroke="#c89a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g class="eye"><ellipse cx="93" cy="124" rx="6" ry="8" fill="#1c3156"/><circle cx="95" cy="121" r="2.2" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="137" cy="124" rx="6" ry="8" fill="#1c3156"/><circle cx="139" cy="121" r="2.2" fill="#fff"/></g>
+          <circle cx="80" cy="145" r="9" fill="#f0a08e" opacity=".55"/>
+          <circle cx="150" cy="145" r="9" fill="#f0a08e" opacity=".55"/>
+          <path class="mouth-closed" d="M100 152 Q115 165 130 152" stroke="#c0392b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse class="mouth-open" cx="115" cy="157" rx="11" ry="8" fill="#9b2b22"/>
+          <g class="wave">
+            <path d="M176 214 Q204 192 204 156" stroke="#f7efe3" stroke-width="22" fill="none" stroke-linecap="round"/>
+            <circle cx="204" cy="146" r="13" fill="#f8d6b6"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="bubble" aria-live="polite">
+        <p class="text" id="text"></p>
+        <div class="extra" id="extra"></div>
+        <div class="actions" id="actions"></div>
+      </section>
+    </div>
+  </main>
+
+<script>
+const TEXT = {
+  nl: {
+    askName: "Fijn! Dan praten we Nederlands. Hoe heet je?",
+    namePlaceholder: "Je voornaam",
+    nameButton: "Verder",
+    nice: "Leuk je te ontmoeten, {name}! Ik neem je mee door een paar korte hoofdstukken over De Pizzabakkers. We beginnen met hoofdstuk 1.",
+    ready: "Start hoofdstuk 1",
+    ch1Label: "hoofdstuk 1",
+    ch1Title: "De Pizzabakkers geschiedenis",
+    ch1Intro: "Hoe is De Pizzabakkers eigenlijk begonnen? Dat vertel ik je nu!",
+    ch1Story: [
+      "De Pizzabakkers is in 2009 opgericht door vier vrienden in Amsterdam.",
+      "Vanuit hun liefde voor Italië en goed eten begonnen ze een restaurant met ambachtelijke Romeinse pizza's uit de houtoven en prosecco.",
+      "Het eerste restaurant opende aan de Haarlemmerdijk. Kijk, zo ziet het eruit!",
+      "Inmiddels is De Pizzabakkers uitgegroeid tot een landelijke restaurantketen."
+    ],
+    ch1Caption: "Het allereerste restaurant: Haarlemmerdijk 128, Amsterdam",
+    funFactLabel: "fun fact",
+    funFact: "Fun fact! 🎉 In 2019 bestond De Pizzabakkers 10 jaar. Om dat te vieren brachten ze een eigen kookboek uit: 'De Pizzabakkers – 'n kijkje in de keuken'.",
+    funFactCaption: "Het kookboek dat in 2019 verscheen voor het 10-jarig bestaan",
+    ch2Label: "hoofdstuk 2",
+    ch2Title: "Je eerste werkdag",
+    ch2Intro: "Dat was hoofdstuk 1! Op naar hoofdstuk 2: je eerste werkdag. Ik geef je een paar handige tips, zodat je goed voorbereid bent.",
+    ch2Story: [
+      "Eerst: wat trek je aan? Draag lekker lopende, dichte schoenen. Je bent de hele dienst in de weer, dus dan sta je stevig én veilig.",
+      "Heb je lang haar? Zet het dan vast in een staart.",
+      "Je telefoon blijft tijdens je dienst lekker in je tas.",
+      "Ben je binnen? Dan klok je eerst in. Dat doe je op een van de iPads, in de app Lightspeed. Aan dit logo herken je hem:",
+      "In het begin krijg je wat makkelijke taakjes, en bij elke shift leer je weer iets nieuws. Wie weet word jij wel onze cocktailkoning(in)! 🍹",
+      "Twijfel je ergens over? Vraag je collega's om hulp! Liever twee keer opnieuw vragen dan één keer fout gokken. Zeker bij allergieën!",
+      "En onthoud, {name}: niemand verwacht dat je alles al weet. Een glimlach en een open houding maken je eerste dag al een succes! 😊"
+    ],
+    lightspeedCaption: "Inklokken doe je in de app Lightspeed op de iPad",
+    checklistTitle: "Checklist eerste werkdag",
+    checklist: ["Dichte, lekker lopende schoenen", "Lang haar in een staart", "Telefoon in je tas", "Inklokken in Lightspeed op de iPad", "Twijfel? Vraag het een collega!"],
+    nextIntro: "Kijk eens hoe goed je bezig bent, {name}! Dit heb je al gedaan, en dit komt er nog:",
+    chapters: ["De Pizzabakkers geschiedenis", "Je eerste werkdag", "Hygiëne & veiligheid", "Ons menu", "Werken met gasten"],
+    soon: "binnenkort",
+    done: "gedaan",
+    end: "Hoofdstuk 2 is klaar! Goed gedaan, {name}. 🍕\nIn het volgende hoofdstuk gaan we het hebben over hygiëne en veiligheid.",
+    next: "Volgende",
+    restart: "Opnieuw beginnen"
+  },
+  en: {
+    askName: "Great! We'll continue in English. What's your name?",
+    namePlaceholder: "Your first name",
+    nameButton: "Continue",
+    nice: "Nice to meet you, {name}! I'll guide you through a few short chapters about De Pizzabakkers. Let's start with chapter 1.",
+    ready: "Start chapter 1",
+    ch1Label: "chapter 1",
+    ch1Title: "The history of De Pizzabakkers",
+    ch1Intro: "How did De Pizzabakkers actually start? Let me tell you!",
+    ch1Story: [
+      "De Pizzabakkers was founded in 2009 by four friends in Amsterdam.",
+      "Out of their love for Italy and good food, they started a restaurant serving handmade Roman pizzas from the wood-fired oven, with prosecco.",
+      "The first restaurant opened on the Haarlemmerdijk. Look, this is what it looks like!",
+      "Since then, De Pizzabakkers has grown into a restaurant chain across the Netherlands."
+    ],
+    ch1Caption: "The very first restaurant: Haarlemmerdijk 128, Amsterdam",
+    funFactLabel: "fun fact",
+    funFact: "Fun fact! 🎉 In 2019, De Pizzabakkers turned 10. To celebrate, they released their own cookbook: 'De Pizzabakkers – 'n kijkje in de keuken' (a look inside the kitchen).",
+    funFactCaption: "The cookbook released in 2019 for the 10th anniversary",
+    ch2Label: "chapter 2",
+    ch2Title: "Your first day",
+    ch2Intro: "That was chapter 1! On to chapter 2: your first day. I'll give you a few handy tips so you're well prepared.",
+    ch2Story: [
+      "First: what do you wear? Wear comfortable, closed shoes. You'll be on your feet the whole shift, so you want to stand firm and safe.",
+      "Do you have long hair? Then tie it up in a ponytail.",
+      "Your phone stays in your bag during your shift.",
+      "Once you're in, you clock in first. You do that on one of the iPads, in the Lightspeed app. You'll recognise it by this logo:",
+      "At first you'll get some easy tasks, and every shift you'll learn something new. Who knows, maybe you'll become our cocktail king or queen! 🍹",
+      "Not sure about something? Ask your colleagues for help! Better to ask twice than to guess wrong once. Especially when it comes to allergies!",
+      "And remember, {name}: nobody expects you to know everything yet. A smile and an open attitude already make your first day a success! 😊"
+    ],
+    lightspeedCaption: "You clock in with the Lightspeed app on the iPad",
+    checklistTitle: "First day checklist",
+    checklist: ["Closed, comfortable shoes", "Long hair in a ponytail", "Phone in your bag", "Clock in with Lightspeed on the iPad", "Not sure? Ask a colleague!"],
+    nextIntro: "Look how well you're doing, {name}! Here's what you've done, and what's still to come:",
+    chapters: ["The history of De Pizzabakkers", "Your first day", "Hygiene & safety", "Our menu", "Working with guests"],
+    soon: "coming soon",
+    done: "done",
+    end: "Chapter 2 is done! Well done, {name}. 🍕\nIn the next chapter we'll talk about hygiene and safety.",
+    next: "Next",
+    restart: "Start over"
+  }
+};
+
+const state = { name: "", lang: "nl" };
+const $ = id => document.getElementById(id);
+const memmie = $("memmie"), textEl = $("text"), extraEl = $("extra"), actionsEl = $("actions");
+const TOTAL_STEPS = 20;
+
+const chapterCard = ch =>
+  `<div class="chapter-card"><span class="chapter-label">${t(ch + "Label")}</span><h3 class="section-title">${escapeHtml(t(ch + "Title"))}</h3></div>`;
+
+const photo = (src, caption, shape) =>
+  `<figure class="photo ${shape}"><img src="${src}" alt="${escapeHtml(caption)}"><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+
+const t = key => (TEXT[state.lang][key] || "").split("{name}").join(state.name);
+const setProgress = n => $("bar").style.width = Math.round(n / TOTAL_STEPS * 100) + "%";
+
+let skip = false;
+textEl.parentElement.addEventListener("click", e => { if (!e.target.closest("button,input")) skip = true; });
+
+function say(message) {
+  return new Promise(resolve => {
+    skip = false;
+    extraEl.innerHTML = ""; actionsEl.innerHTML = "";
+    memmie.classList.add("talking");
+    let i = 0;
+    const tick = () => {
+      if (skip) i = message.length;
+      textEl.innerHTML = escapeHtml(message.slice(0, i)) + (i < message.length ? '<span class="caret"></span>' : "");
+      if (i >= message.length) { memmie.classList.remove("talking"); resolve(); return; }
+      const ch = message[i++];
+      setTimeout(tick, /[.!?]/.test(ch) ? 90 : 12);
+    };
+    tick();
+  });
+}
+
+function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+function buttons(list) {
+  return new Promise(resolve => {
+    actionsEl.innerHTML = "";
+    list.forEach(({ label, value, secondary }) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label;
+      if (secondary) b.className = "secondary";
+      b.onclick = () => resolve(value);
+      actionsEl.appendChild(b);
+    });
+    actionsEl.classList.add("fade-in");
+  });
+}
+
+const next = (label = t("next")) => buttons([{ label, value: true }]);
+
+function showExtra(html) {
+  extraEl.innerHTML = html;
+  extraEl.classList.remove("fade-in"); void extraEl.offsetWidth; extraEl.classList.add("fade-in");
+}
+
+function askName() {
+  return new Promise(resolve => {
+    showExtra(`<input type="text" id="nameInput" placeholder="${t("namePlaceholder")}" autocomplete="given-name" maxlength="40">`);
+    actionsEl.innerHTML = `<button id="nameBtn" disabled>${t("nameButton")}</button>`;
+    const input = $("nameInput"), btn = $("nameBtn");
+    input.focus();
+    input.oninput = () => btn.disabled = !input.value.trim();
+    const submit = () => { const v = input.value.trim(); if (v) resolve(v.charAt(0).toUpperCase() + v.slice(1)); };
+    btn.onclick = submit;
+    input.onkeydown = e => { if (e.key === "Enter") submit(); };
+  });
+}
+
+async function run() {
+  state.name = ""; state.lang = "nl";
+  document.documentElement.lang = "nl";
+
+  setProgress(0);
+  await say("Hoi! Ik ben Memmie. 👋");
+  await next("Hoi Memmie!");
+
+  setProgress(1);
+  await say("Welkom! Deze website is een introductie voor nieuwe werknemers van De Pizzabakkers. Ik loop de hele tijd met je mee en laat je stap voor stap zien hoe alles werkt.");
+  await next("Leuk!");
+
+  setProgress(2);
+  await say("Welke taal spreek je?\n(Which language do you speak?)");
+  state.lang = await buttons([
+    { label: "🇳🇱 Nederlands", value: "nl" },
+    { label: "🇬🇧 English", value: "en", secondary: true }
+  ]);
+  document.documentElement.lang = state.lang;
+
+  setProgress(3);
+  await say(t("askName"));
+  state.name = await askName();
+
+  setProgress(4);
+  await say(t("nice"));
+  await next(t("ready"));
+
+  setProgress(5);
+  await say(t("ch1Intro"));
+  showExtra(chapterCard("ch1"));
+  await next();
+
+  const story = TEXT[state.lang].ch1Story;
+  for (let i = 0; i < story.length; i++) {
+    setProgress(6 + i);
+    await say(story[i]);
+    if (i === 2) showExtra(photo("haarlemmerdijk.jpg", t("ch1Caption"), "portrait"));
+    await next();
+  }
+
+  setProgress(10);
+  await say(t("funFact"));
+  showExtra(`<span class="chapter-label">${t("funFactLabel")}</span>` + photo("kookboek.jpg", t("funFactCaption"), "landscape"));
+  await next();
+
+  setProgress(11);
+  await say(t("ch2Intro"));
+  showExtra(chapterCard("ch2"));
+  await next();
+
+  const tips = TEXT[state.lang].ch2Story;
+  for (let i = 0; i < tips.length; i++) {
+    setProgress(12 + i);
+    await say(tips[i].split("{name}").join(state.name));
+    if (i === 3) showExtra(photo("lightspeed.webp", t("lightspeedCaption"), "logo-shot"));
+    if (i === tips.length - 1) showExtra(
+      `<div class="story"><h3 class="section-title">${escapeHtml(t("checklistTitle"))}</h3><ul class="checklist">` +
+      TEXT[state.lang].checklist.map(c => `<li>${escapeHtml(c)}</li>`).join("") + "</ul></div>");
+    await next();
+  }
+
+  const DONE = 2;
+  setProgress(19);
+  await say(t("nextIntro"));
+  showExtra('<ul class="chapters">' + TEXT[state.lang].chapters.map((c, i) =>
+    `<li class="${i < DONE ? "done" : ""}"><span class="num">${i < DONE ? "✓" : i + 1}</span>${c}<span class="tag">${i < DONE ? t("done") : t("soon")}</span></li>`).join("") + "</ul>");
+  await next();
+
+  setProgress(20);
+  await say(t("end"));
+  await buttons([{ label: t("restart"), value: true, secondary: true }]);
+  run();
+}
+
+run();
+</script>
+</body>
+</html>
