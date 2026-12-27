@@ -50,7 +50,7 @@
     background: var(--blue); color: var(--white);
     display: flex; align-items: flex-end; gap: 32px;
     padding: 48px clamp(20px, 4vw, 56px) 0;
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; overflow: clip;
   }
   .scene::after {
     content: ""; position: absolute; right: -120px; top: -120px; width: 340px; height: 340px;
@@ -132,32 +132,56 @@
   .photo.landscape img { width: 100%; max-height: 300px; object-fit: contain; }
   .photo.logo-shot { padding: 18px 26px 10px; text-align: center; }
   .photo.logo-shot img { height: 110px; width: auto; margin: 0 auto; }
-  .checklist { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
-  .checklist li { padding-left: 30px; position: relative; }
-  .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; background: var(--orange); color: var(--white); font-size: .8rem; display: grid; place-items: center; }
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .checklist label { display: flex; align-items: center; gap: 14px; background: var(--white); padding: 12px 16px; min-height: 48px; cursor: pointer; font-weight: 400; }
+  .checklist input {
+    appearance: none; -webkit-appearance: none; flex: 0 0 26px; width: 26px; height: 26px; margin: 0;
+    border: 2px solid var(--blue); background: var(--white); display: grid; place-items: center; cursor: pointer;
+  }
+  .checklist input:checked { background: var(--orange); border-color: var(--orange); }
+  .checklist input:checked::before { content: "✓"; color: var(--white); font-size: 1rem; line-height: 1; }
+  .checklist input:checked + span { text-decoration: line-through; opacity: .65; }
+  .check-count { margin: 12px 0 0; font-size: .95rem; font-weight: 400; }
+  .extra > .section-title { font-size: 1.7rem; margin: 0 0 10px; }
   .photo figcaption { font-size: .8rem; margin-top: 6px; opacity: .75; }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-  .card { background: var(--white); padding: 18px 16px; border-top: 4px solid var(--orange); }
-  .card .icon { font-size: 1.6rem; }
-  .card h3 { margin: 8px 0 4px; font-size: 1.35rem; }
-  .card p { margin: 0; font-size: .92rem; line-height: 1.45; }
-
-  .chapters { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .chapters li {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--white); padding: 12px 16px; font-weight: 400;
+  .menu { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+  .menu:last-child { margin-bottom: 0; }
+  .menu-item {
+    display: flex; align-items: center; gap: 14px; min-height: 60px;
+    background: var(--white); color: var(--blue); padding: 12px 16px; font-weight: 400;
+    text-decoration: none; border-left: 6px solid var(--orange); transition: background .15s, color .15s;
   }
-  .chapters li .num {
-    flex: 0 0 30px; height: 30px; display: grid; place-items: center;
-    font-family: var(--display); font-size: 1rem;
+  @media (hover: hover) {
+    a.menu-item:hover { background: var(--blue); color: var(--white); }
+    a.menu-item:hover .bar { background: rgba(255,255,255,.3); }
+  }
+  .menu-item.locked { border-left-color: rgba(28,79,156,.25); }
+  .menu-item.locked .num, .menu-item.locked .name { opacity: .6; }
+  .dishes { margin: 0; display: grid; gap: 8px; }
+  .dishes > div { background: var(--white); padding: 12px 16px; border-left: 6px solid var(--orange); }
+  .dishes dt { font-family: var(--display); font-size: 1.2rem; letter-spacing: .4px; }
+  .dishes dd { margin: 2px 0 0; font-size: .98rem; line-height: 1.5; font-weight: 400; }
+  .menu-item .num {
+    flex: 0 0 32px; height: 32px; display: grid; place-items: center;
+    font-family: var(--display); font-size: 1rem; background: var(--white);
     border: 2px solid var(--blue); color: var(--blue);
   }
-  .chapters li.done .num { background: var(--orange); border-color: var(--orange); color: var(--white); }
-  .chapters li .tag { margin-left: auto; font-size: .8rem; opacity: .6; }
+  .menu-item.done .num { background: var(--orange); border-color: var(--orange); color: var(--white); }
+  .menu-item .name { flex: 1; min-width: 0; overflow-wrap: break-word; }
+  .menu-item .tag { font-size: .85rem; text-align: right; }
+  .menu-item .bar { display: block; height: 6px; margin-top: 7px; background: rgba(28,79,156,.15); }
+  .menu-item .bar > span { display: block; height: 100%; background: var(--orange); }
+
+  .menu-button { color: var(--white); background: var(--blue); text-decoration: none; font-weight: 400; padding: 11px 18px; white-space: nowrap; }
+  .menu-button:hover { background: var(--blue-dark); }
+  [hidden] { display: none !important; }
+  a:focus-visible, button:focus-visible, .checklist input:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
   @media (max-width: 760px) {
-    .header { flex-direction: column; gap: 10px; }
+    .header { flex-wrap: wrap; gap: 12px; }
+    .progress-wrap { order: 3; flex: 1 0 100%; }
+    .progress { flex: 1; width: auto; }
     .scene { flex-direction: column; align-items: stretch; padding-top: 28px; gap: 0; }
     .memmie { width: 150px; flex: 0 0 auto; align-self: center; order: 2; }
     .memmie-name { font-size: 1.3rem; top: 10px; }
@@ -165,6 +189,12 @@
     .bubble::before { left: 50%; top: auto; bottom: -14px; transform: translateX(-50%);
       border-width: 14px 14px 0 14px; border-color: var(--cream) transparent transparent transparent; }
     .text { font-size: 1.05rem; }
+    .bubble { padding: 24px 20px; }
+    .menu-item { gap: 10px; padding: 12px 10px; }
+    .menu-item .tag { max-width: 80px; font-size: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -172,8 +202,9 @@
   <div class="topbar"><strong>Welkom in ons team!</strong></div>
 
   <header class="header">
-    <img class="logo" src="logo.png" alt="De Pizzabakkers">
-    <div class="progress-wrap"><span>jouw introductie</span><div class="progress" aria-label="Voortgang"><div id="bar"></div></div></div>
+    <a href="#menu"><img class="logo" src="logo.png" alt="De Pizzabakkers"></a>
+    <div class="progress-wrap" id="progressWrap" hidden><span id="progressLabel"></span><div class="progress"><div id="bar"></div></div></div>
+    <a class="menu-button" id="menuButton" href="#menu" hidden></a>
   </header>
 
   <main class="stage">
@@ -223,10 +254,8 @@ const TEXT = {
     askName: "Fijn! Dan praten we Nederlands. Hoe heet je?",
     namePlaceholder: "Je voornaam",
     nameButton: "Verder",
-    nice: "Leuk je te ontmoeten, {name}! Ik neem je mee door een paar korte hoofdstukken over De Pizzabakkers. We beginnen met hoofdstuk 1.",
-    ready: "Start hoofdstuk 1",
-    ch1Label: "hoofdstuk 1",
-    ch1Title: "De Pizzabakkers geschiedenis",
+    nice: "Leuk je te ontmoeten, {name}! Ik neem je mee door een paar korte hoofdstukken over De Pizzabakkers. In het hoofdmenu zie je welke dat zijn en hoe ver je bent.",
+    ready: "Naar het hoofdmenu",
     ch1Intro: "Hoe is De Pizzabakkers eigenlijk begonnen? Dat vertel ik je nu!",
     ch1Story: [
       "De Pizzabakkers is in 2009 opgericht door vier vrienden in Amsterdam.",
@@ -238,9 +267,7 @@ const TEXT = {
     funFactLabel: "fun fact",
     funFact: "Fun fact! 🎉 In 2019 bestond De Pizzabakkers 10 jaar. Om dat te vieren brachten ze een eigen kookboek uit: 'De Pizzabakkers – 'n kijkje in de keuken'.",
     funFactCaption: "Het kookboek dat in 2019 verscheen voor het 10-jarig bestaan",
-    ch2Label: "hoofdstuk 2",
-    ch2Title: "Je eerste werkdag",
-    ch2Intro: "Dat was hoofdstuk 1! Op naar hoofdstuk 2: je eerste werkdag. Ik geef je een paar handige tips, zodat je goed voorbereid bent.",
+    ch2Intro: "In dit hoofdstuk gaat het over je eerste werkdag. Ik geef je een paar handige tips, zodat je goed voorbereid bent.",
     ch2Story: [
       "Eerst: wat trek je aan? Draag lekker lopende, dichte schoenen. Je bent de hele dienst in de weer, dus dan sta je stevig én veilig.",
       "Heb je lang haar? Zet het dan vast in een staart.",
@@ -252,23 +279,88 @@ const TEXT = {
     ],
     lightspeedCaption: "Inklokken doe je in de app Lightspeed op de iPad",
     checklistTitle: "Checklist eerste werkdag",
-    checklist: ["Dichte, lekker lopende schoenen", "Lang haar in een staart", "Telefoon in je tas", "Inklokken in Lightspeed op de iPad", "Twijfel? Vraag het een collega!"],
-    nextIntro: "Kijk eens hoe goed je bezig bent, {name}! Dit heb je al gedaan, en dit komt er nog:",
-    chapters: ["De Pizzabakkers geschiedenis", "Je eerste werkdag", "Hygiëne & veiligheid", "Ons menu", "Werken met gasten"],
+    checklist: {
+      haar: "Lang haar in een staart (neem een elastiekje mee)",
+      schoenen: "Dichte, lekker lopende schoenen (geen Crocs, slippers of hoge hakken)",
+      broek: "Lange of korte broek zonder gaten",
+      nagels: "Korte, schone nagels",
+      ringen: "Geen ringen om"
+    },
+    checklistNote: "Je vindt deze checklist altijd terug in het hoofdmenu.",
+    checklistIntro: "Dit is je checklist voor je eerste werkdag, {name}. Streep af wat je al hebt gedaan!",
+    checklistCount: "{n} van {total} afgestreept",
+    menu: "Hoofdmenu",
+    menuIntro: "Hoi {name}! Dit is je hoofdmenu. Kies een hoofdstuk of ga verder waar je was gebleven.",
+    chaptersTitle: "Hoofdstukken",
+    moreTitle: "Handig en leuk",
+    chapters: {
+      geschiedenis: "De Pizzabakkers geschiedenis",
+      werkdag: "Je eerste werkdag",
+      bestelling: "Het opnemen van een bestelling",
+      pizzas: "De pizza's",
+      drankjes: "De drankjes",
+      desserts: "De desserts",
+      voorgerechten: "De voorgerechten",
+      hygiene: "Hygiëne & veiligheid",
+      gasten: "Werken met gasten"
+    },
+    orderIntro: "Een bestelling opnemen is spannend de eerste keer, maar je hebt het zo onder de knie. Ik neem je mee, stap voor stap.",
+    orderStory: [
+      "Begin met een glimlach en stel jezelf even voor. Vraag of je gasten al iets willen drinken, dan hebben ze daarna rustig de tijd om de kaart te bekijken.",
+      "Leggen je gasten de kaart weg? Dan zijn ze meestal klaar om te bestellen. Twijfel je, vraag dan gewoon of ze al een keuze hebben gemaakt.",
+      "Vraag altijd of iemand een allergie of dieetwens heeft. Is dat zo? Gok nooit! Kijk op de allergenenkaart en overleg met de keuken.",
+      "Noteer per persoon wat die wil eten en drinken, met de aanpassingen erbij. Bijvoorbeeld zonder ui, of met een extra topping.",
+      "Herhaal de hele bestelling hardop. Zo haal je foutjes eruit voordat de pizza in de oven ligt.",
+      "Voer de bestelling meteen in. Weet je nog niet hoe dat werkt? Vraag een collega om het de eerste keren samen te doen.",
+      "Na het eten vraag je of alles heeft gesmaakt, en of er nog plek is voor een dessert of koffie. Dat is hét moment om onze tiramisù te noemen!"
+    ],
+    pizzaIntro: "Nu het lekkerste onderdeel: de pizza's! Je hoeft ze niet in één keer uit je hoofd te kennen. Je kunt dit hoofdstuk altijd teruglezen.",
+    pizzaClassica: "We beginnen met de Classica pizza's: de bekende klassiekers.",
+    pizzaSignature1: "Dan de Signature pizza's: onze eigen specialiteiten. Dit zijn de eerste vier.",
+    pizzaSignature2: "En dit zijn de andere vier Signature pizza's.",
+    pizzaMonth: "Er is ook een pizza van de maand. Die wisselt, dus vraag aan het begin van je dienst welke het nu is en wat erop zit.",
+    drinksIntro: "Tijd voor de drankjes! Van bubbels tot verse muntthee.",
+    drinksSpritz: "Dit zijn de cocktails en spritzen. De limoncello is huisgemaakt!",
+    drinksZero: "Deze drie zijn zonder alcohol.",
+    drinksBubbles: "Onze bubbels komen uit Veneto, in het noorden van Italië.",
+    drinksWhite: "De witte wijnen:",
+    drinksRed: "En de rode wijnen:",
+    drinksBeer: "Liever bier? Naast Peroni hebben we twee speciaalbieren.",
+    drinksSoft: "Dit is er aan water en fris:",
+    drinksCoffee: "En voor na het eten: koffie, thee en digestieven.",
+    drinksAge: "Belangrijk: alcohol is er alleen voor gasten van 18 jaar en ouder. Twijfel je over iemands leeftijd? Vraag dan om een legitimatiebewijs.",
+    dessertIntro: "Nog een plekje over? Dan is het tijd voor dolci, oftewel de desserts!",
+    dessertTiramisu: "De tiramisù is onze trots en wordt huisgemaakt. Er zijn er twee:",
+    dessertOther: "En dit zijn de andere desserts:",
+    dessertTip: "Let op: in de gewone tiramisù en de sgroppino zit alcohol. Vertel dat er even bij, zeker als er kinderen aan tafel zitten.",
+    startersIntro: "Een etentje begint met antipasti: de voorgerechten. Leuk om samen te delen!",
+    startersCold: "Dit zijn de antipasti:",
+    startersBread: "Dan het brood, de dips en de sets om te delen:",
+    startersSalad: "En de salades:",
+    allergyTip: "Vraagt een gast naar allergenen of ingrediënten? Pak de allergenenkaart erbij en vraag het bij twijfel aan de keuken.",
+    quizTitle: "Pizzabakkers quiz",
+    quizSoon: "Wordt nog gemaakt",
+    overall: "jouw introductie",
     soon: "binnenkort",
+    start: "start",
     done: "gedaan",
-    end: "Hoofdstuk 2 is klaar! Goed gedaan, {name}. 🍕\nIn het volgende hoofdstuk gaan we het hebben over hygiëne en veiligheid.",
+    chapter: "hoofdstuk {n}",
+    chapterEnd: "Hoofdstuk {n} is klaar! Goed gedaan, {name}. 🍕",
+    toChapter: "Naar hoofdstuk {n}",
+    toChecklist: "Naar de checklist",
     next: "Volgende",
-    restart: "Opnieuw beginnen"
+    otherLanguage: "🇬🇧 English",
+    restart: "Opnieuw beginnen",
+    restartAsk: "Weet je het zeker, {name}? Je naam, je voortgang en je checklist worden dan gewist.",
+    restartYes: "Ja, wis alles",
+    restartNo: "Nee, terug"
   },
   en: {
     askName: "Great! We'll continue in English. What's your name?",
     namePlaceholder: "Your first name",
     nameButton: "Continue",
-    nice: "Nice to meet you, {name}! I'll guide you through a few short chapters about De Pizzabakkers. Let's start with chapter 1.",
-    ready: "Start chapter 1",
-    ch1Label: "chapter 1",
-    ch1Title: "The history of De Pizzabakkers",
+    nice: "Nice to meet you, {name}! I'll guide you through a few short chapters about De Pizzabakkers. The main menu shows you all of them and how far you are.",
+    ready: "Go to the main menu",
     ch1Intro: "How did De Pizzabakkers actually start? Let me tell you!",
     ch1Story: [
       "De Pizzabakkers was founded in 2009 by four friends in Amsterdam.",
@@ -280,9 +372,7 @@ const TEXT = {
     funFactLabel: "fun fact",
     funFact: "Fun fact! 🎉 In 2019, De Pizzabakkers turned 10. To celebrate, they released their own cookbook: 'De Pizzabakkers – 'n kijkje in de keuken' (a look inside the kitchen).",
     funFactCaption: "The cookbook released in 2019 for the 10th anniversary",
-    ch2Label: "chapter 2",
-    ch2Title: "Your first day",
-    ch2Intro: "That was chapter 1! On to chapter 2: your first day. I'll give you a few handy tips so you're well prepared.",
+    ch2Intro: "This chapter is about your first day. I'll give you a few handy tips so you're well prepared.",
     ch2Story: [
       "First: what do you wear? Wear comfortable, closed shoes. You'll be on your feet the whole shift, so you want to stand firm and safe.",
       "Do you have long hair? Then tie it up in a ponytail.",
@@ -294,41 +384,236 @@ const TEXT = {
     ],
     lightspeedCaption: "You clock in with the Lightspeed app on the iPad",
     checklistTitle: "First day checklist",
-    checklist: ["Closed, comfortable shoes", "Long hair in a ponytail", "Phone in your bag", "Clock in with Lightspeed on the iPad", "Not sure? Ask a colleague!"],
-    nextIntro: "Look how well you're doing, {name}! Here's what you've done, and what's still to come:",
-    chapters: ["The history of De Pizzabakkers", "Your first day", "Hygiene & safety", "Our menu", "Working with guests"],
+    checklist: {
+      haar: "Long hair in a ponytail (bring a hair tie)",
+      schoenen: "Closed, comfortable shoes (no Crocs, slippers or high heels)",
+      broek: "Long trousers or shorts without holes",
+      nagels: "Short, clean nails",
+      ringen: "No rings"
+    },
+    checklistNote: "You can always find this checklist in the main menu.",
+    checklistIntro: "This is your checklist for your first day, {name}. Tick off what you've already done!",
+    checklistCount: "{n} of {total} ticked off",
+    menu: "Main menu",
+    menuIntro: "Hi {name}! This is your main menu. Pick a chapter or continue where you left off.",
+    chaptersTitle: "Chapters",
+    moreTitle: "Handy and fun",
+    chapters: {
+      geschiedenis: "The history of De Pizzabakkers",
+      werkdag: "Your first day",
+      bestelling: "Taking an order",
+      pizzas: "The pizzas",
+      drankjes: "The drinks",
+      desserts: "The desserts",
+      voorgerechten: "The starters",
+      hygiene: "Hygiene & safety",
+      gasten: "Working with guests"
+    },
+    orderIntro: "Taking an order is exciting the first time, but you'll get the hang of it quickly. I'll walk you through it, step by step.",
+    orderStory: [
+      "Start with a smile and introduce yourself. Ask your guests if they'd like something to drink, so they have time to look at the menu afterwards.",
+      "Have your guests put down the menu? Then they're usually ready to order. If you're not sure, just ask if they've decided.",
+      "Always ask if anyone has an allergy or dietary requirement. If so, never guess! Check the allergen card and talk to the kitchen.",
+      "Write down what each person wants to eat and drink, including any changes. For example without onion, or with an extra topping.",
+      "Repeat the whole order out loud. That way you catch mistakes before the pizza is in the oven.",
+      "Enter the order right away. Don't know how that works yet? Ask a colleague to do it with you the first few times.",
+      "After the meal, ask if everything tasted good and if there's room for a dessert or coffee. That's the perfect moment to mention our tiramisù!"
+    ],
+    pizzaIntro: "Now for the tastiest part: the pizzas! You don't have to know them all by heart at once. You can always come back to this chapter.",
+    pizzaClassica: "We'll start with the Classica pizzas: the well-known classics.",
+    pizzaSignature1: "Next, the Signature pizzas: our own specialities. Here are the first four.",
+    pizzaSignature2: "And these are the other four Signature pizzas.",
+    pizzaMonth: "There's also a pizza of the month. It changes, so ask at the start of your shift which one it is and what's on it.",
+    drinksIntro: "Time for the drinks! From bubbles to fresh mint tea.",
+    drinksSpritz: "These are the cocktails and spritzes. The limoncello is homemade!",
+    drinksZero: "These three are alcohol-free.",
+    drinksBubbles: "Our bubbles come from Veneto, in the north of Italy.",
+    drinksWhite: "The white wines:",
+    drinksRed: "And the red wines:",
+    drinksBeer: "Prefer beer? Besides Peroni we have two craft beers.",
+    drinksSoft: "Here are the waters and soft drinks:",
+    drinksCoffee: "And for after dinner: coffee, tea and digestifs.",
+    drinksAge: "Important: alcohol is only for guests aged 18 and over. Not sure about someone's age? Ask for ID.",
+    dessertIntro: "Still some room left? Then it's time for dolci: the desserts!",
+    dessertTiramisu: "The tiramisù is our pride and joy, and it's homemade. There are two:",
+    dessertOther: "And these are the other desserts:",
+    dessertTip: "Please note: the classic tiramisù and the sgroppino contain alcohol. Mention it to guests, especially if there are children at the table.",
+    startersIntro: "A good dinner starts with antipasti: the starters. Great for sharing!",
+    startersCold: "These are the antipasti:",
+    startersBread: "Next, the bread, the dips and the sets for sharing:",
+    startersSalad: "And the salads:",
+    allergyTip: "Does a guest ask about allergens or ingredients? Get the allergen card and check with the kitchen if you're not sure.",
+    quizTitle: "Pizzabakkers quiz",
+    quizSoon: "Still being made",
+    overall: "your introduction",
     soon: "coming soon",
+    start: "start",
     done: "done",
-    end: "Chapter 2 is done! Well done, {name}. 🍕\nIn the next chapter we'll talk about hygiene and safety.",
+    chapter: "chapter {n}",
+    chapterEnd: "Chapter {n} is done! Well done, {name}. 🍕",
+    toChapter: "Go to chapter {n}",
+    toChecklist: "Go to the checklist",
     next: "Next",
-    restart: "Start over"
+    otherLanguage: "🇳🇱 Nederlands",
+    restart: "Start over",
+    restartAsk: "Are you sure, {name}? This erases your name, your progress and your checklist.",
+    restartYes: "Yes, erase everything",
+    restartNo: "No, go back"
   }
 };
 
-const state = { name: "", lang: "nl" };
+// De menukaart. Per regel: naam, omschrijving Nederlands, omschrijving Engels.
+// Bron: depizzabakkers.nl/menukaart (dinerkaart, december 2026).
+const MENU = {
+  classica: [
+    ["Margherita", "tomaat, mozzarella, basilicum", "tomato, mozzarella, basil"],
+    ["Marinara", "tomaat, verse oregano, knoflook, olijfolie, zonder kaas", "tomato, fresh oregano, garlic, olive oil, no cheese"],
+    ["Salami finocchiona", "tomaat, mozzarella, Toscaanse venkelsalami", "tomato, mozzarella, Tuscan fennel salami"],
+    ["Prosciutto royale", "tomaat, mozzarella, Parmezaanse kaas, kerstomaat, rucola, prosciutto uit Abruzzo (14 maanden gerijpt)", "tomato, mozzarella, Parmesan, cherry tomato, rocket, prosciutto from Abruzzo (aged 14 months)"],
+    ["Ricotta & pistacchio", "gele datterini-tomatensaus, mozzarella, pistachepesto, ricotta, kerstomaat, basilicum", "yellow datterini tomato sauce, mozzarella, pistachio pesto, ricotta, cherry tomato, basil"]
+  ],
+  signature1: [
+    ["Gialla & burrata", "gele datterini-tomatensaus, mozzarella, courgette, artisjok, burrata, gele paprikadruppels. Kan plantaardig: zonder kaas, met vegan gorgonzola", "yellow datterini tomato sauce, mozzarella, courgette, artichoke, burrata, yellow pepper drops. Can be plant-based: no cheese, with vegan gorgonzola"],
+    ["'Nduja & gorgonzola", "tomaat, mozzarella, gorgonzola, 'nduja, rode ui. Kan plantaardig: zonder kaas en 'nduja, met vegan gorgonzola en vegan 'nduja", "tomato, mozzarella, gorgonzola, 'nduja, red onion. Can be plant-based: no cheese or 'nduja, with vegan gorgonzola and vegan 'nduja"],
+    ["Pollo alla romana", "mozzarella, Romeinse kip, kastanjechampignons, uienmarmelade, Leccino-olijven, peterselie", "mozzarella, Roman-style chicken, chestnut mushrooms, onion marmalade, Leccino olives, parsley"],
+    ["Salami al tartufo", "tomaat, mozzarella, truffelsalami, truffelroomsaus, Leccino-olijven, rode ui", "tomato, mozzarella, truffle salami, truffle cream sauce, Leccino olives, red onion"]
+  ],
+  signature2: [
+    ["Tonno alla puttanesca", "tomaat, tonijn, kappertjes, rode ui, Leccino-olijven, buffelmozzarella, basilicum", "tomato, tuna, capers, red onion, Leccino olives, buffalo mozzarella, basil"],
+    ["Spinaci", "tomaat, mozzarella, geitenkaas, spinazie, rode balsamico-ui, pijnboompitten", "tomato, mozzarella, goat's cheese, spinach, red balsamic onion, pine nuts"],
+    ["Funghi & pancetta", "mozzarella, fontina, kastanjechampignons, pancetta, uienmarmelade, peterselie. Kan vegetarisch: met artisjok in plaats van pancetta", "mozzarella, fontina, chestnut mushrooms, pancetta, onion marmalade, parsley. Can be vegetarian: with artichoke instead of pancetta"],
+    ["Pepperoni da noi", "paprikaroomsaus, mozzarella, pittige salami, ingelegde rode ui, burrata, peterselie. Kan vegetarisch: met vegan 'nduja in plaats van salami", "bell pepper cream sauce, mozzarella, spicy salami, pickled red onion, burrata, parsley. Can be vegetarian: with vegan 'nduja instead of salami"]
+  ],
+  spritz: [
+    ["Limoncello spritz", "huisgemaakte limoncello, frizzante, citroen, munt, bruiswater", "homemade limoncello, frizzante, lemon, mint, sparkling water"],
+    ["Aperol spritz", "Aperol, frizzante, sinaasappel, bruiswater", "Aperol, frizzante, orange, sparkling water"],
+    ["Hugo spritz", "vlierbloesemdrank (Bloesem Power), frizzante, limoen, munt, bruiswater", "elderflower drink (Bloesem Power), frizzante, lime, mint, sparkling water"],
+    ["Sgroppino", "citroenijs, frizzante, vodka, huisgemaakte limoncello", "lemon ice cream, frizzante, vodka, homemade limoncello"],
+    ["Espresso martini", "vodka, koffielikeur, espresso, koffiebonen", "vodka, coffee liqueur, espresso, coffee beans"],
+    ["Negroni", "Italiaanse gin, vermouth rosso, Campari, sinaasappel", "Italian gin, vermouth rosso, Campari, orange"]
+  ],
+  zero: [
+    ["Limone spritz 0.0%", "citroen, gember, suikersiroop, munt, bruiswater", "lemon, ginger, simple syrup, mint, sparkling water"],
+    ["Sgroppino 0.0%", "citroenijs, Sanpellegrino Limonata", "lemon ice cream, Sanpellegrino Limonata"],
+    ["Crodino spritz 0.0%", "Crodino, Roze Bunker Bitterbloed, sinaasappel, bruiswater", "Crodino, Roze Bunker Bitterbloed, orange, sparkling water"]
+  ],
+  bubbles: [
+    ["Prosecco Spumante Brut", "stevige bubbels, fris, groene appel, toast", "firm bubbles, fresh, green apple, toast"],
+    ["Frizzante Bianco", "subtiele bubbels, appel, witte bloesem", "subtle bubbles, apple, white blossom"],
+    ["Spumante Pinot Noir Brut Nature", "droog, aards, bloemig", "dry, earthy, floral"]
+  ],
+  white: [
+    ["Pinot Grigio", "fruitig en fris, perzik, abrikoos", "fruity and fresh, peach, apricot"],
+    ["Grillo", "fruitig, mango, papaja, jasmijn", "fruity, mango, papaya, jasmine"],
+    ["Garganega", "zacht, citrus, perzik, amandel", "soft, citrus, peach, almond"],
+    ["Chardonnay", "zacht en vol, perzik, ananas, toast", "soft and full, peach, pineapple, toast"]
+  ],
+  red: [
+    ["Primitivo", "zwoel, rozijnen, donker fruit, specerijen", "rich, raisins, dark fruit, spices"],
+    ["Teroldego", "medium vol, rode bessen, cranberry, vanille", "medium-bodied, red berries, cranberry, vanilla"],
+    ["Sangiovese", "soepel, braam, kers, specerijen", "smooth, blackberry, cherry, spices"],
+    ["Montepulciano d'Abruzzo", "zacht, rijpe kers, rood fruit, amandel", "soft, ripe cherry, red fruit, almond"]
+  ],
+  beer: [
+    ["Peroni Nastro Azzurro", "ook als Peroni 0.0%", "also available as Peroni 0.0%"],
+    ["Mario", "white Italian pale ale met huisgemaakte limoncello, fris en zomers", "white Italian pale ale with homemade limoncello, fresh and summery"],
+    ["Danilo", "Italian pale ale met roze peperbes, salie en pizzagist, amberkleurig", "Italian pale ale with pink peppercorn, sage and pizza yeast, amber-coloured"]
+  ],
+  soft: [
+    ["Water", "Sanpellegrino (licht bruisend) en Acqua Panna (plat)", "Sanpellegrino (lightly sparkling) and Acqua Panna (still)"],
+    ["Molecola", "Italiaanse cola, ook als Zero zonder suiker", "Italian cola, also as sugar-free Zero"],
+    ["Aranciata, aranciata rossa en limonata", "sinaasappel-, bloedsinaasappel- en citroenfris", "orange, blood orange and lemon soda"],
+    ["Ginger beer", "gemberbier", "ginger beer"],
+    ["Roze Bunker", "groene ijsthee en Bloesem Power (vlierbloesem)", "green iced tea and Bloesem Power (elderflower)"],
+    ["Appelsap", "van Schulp, 100% natuurlijk", "by Schulp, 100% natural"]
+  ],
+  coffee: [
+    ["Koffie", "espresso (enkel of dubbel), americano, cappuccino, latte", "espresso (single or double), americano, cappuccino, latte", "Coffee"],
+    ["Thee", "diverse smaken, verse muntthee, verse gemberthee", "various flavours, fresh mint tea, fresh ginger tea", "Tea"],
+    ["Limoncello", "huisgemaakt", "homemade"],
+    ["Grappa", "Italiaans digestief", "Italian digestif"]
+  ],
+  tiramisu: [
+    ["Tiramisù", "lange vingers, espresso, mascarpone, marsala, amaretto", "ladyfingers, espresso, mascarpone, marsala, amaretto"],
+    ["Tiramisù al pistacchio", "lange vingers, espresso, pistachecrème, mascarpone, geroosterde pistache", "ladyfingers, espresso, pistachio cream, mascarpone, roasted pistachio"]
+  ],
+  dolci: [
+    ["Sgroppino", "citroenijs, vodka, frizzante, huisgemaakte limoncello", "lemon ice cream, vodka, frizzante, homemade limoncello"],
+    ["Affogato", "biologisch vanilleroomijs met een shot espresso", "organic vanilla ice cream with a shot of espresso"],
+    ["Mousse al cioccolato", "pure chocolademousse met pistache", "dark chocolate mousse with pistachio"],
+    ["Gelato bambino", "biologisch vanilleroomijs met rode vruchtensaus, voor kinderen", "organic vanilla ice cream with red fruit sauce, for children"]
+  ],
+  antipasti: [
+    ["Bruschette", "geroosterd brood met wisselende toppings, kan ook vegetarisch", "toasted bread with changing toppings, can also be vegetarian"],
+    ["Bresaola al limone", "flinterdun gesneden rundvlees, rucola, Parmezaanse kaas, citroendressing", "thinly sliced beef, rocket, Parmesan, lemon dressing"],
+    ["Melanzane alla parmigiana", "aubergine, Parmezaanse kaas en tomatensaus uit de pizzaoven, ook als hoofdgerecht", "aubergine, Parmesan and tomato sauce from the pizza oven, also as a main course"],
+    ["Burrata & pomodorini", "burrata, geroosterde kerstomaatjes, gele paprika, pistachepesto", "burrata, roasted cherry tomatoes, yellow pepper, pistachio pesto"],
+    ["Olive verdi", "groene olijven in rozemarijnolijfolie", "green olives in rosemary olive oil"]
+  ],
+  sharing: [
+    ["Focaccia romana", "platbrood met zeezout en rozemarijn", "flatbread with sea salt and rosemary"],
+    ["Crust dippers", "drie huisgemaakte dips: truffelroomsaus, rozemarijnolijfolie en pistachepesto", "three homemade dips: truffle cream sauce, rosemary olive oil and pistachio pesto"],
+    ["Antipasti set bresaola", "plank met bresaola, melanzane, olijven en bruschette", "board with bresaola, melanzane, olives and bruschette"],
+    ["Antipasti set vegetariana", "plank met burrata, melanzane, olijven en bruschette", "board with burrata, melanzane, olives and bruschette"]
+  ],
+  salads: [
+    ["Rucola & finocchio", "rucola, venkel, Parmezaanse kaas, citroendressing", "rocket, fennel, Parmesan, lemon dressing"],
+    ["Caesar de Pizzabakkers", "baby gem, caesardressing, 'nduja-croutons, ansjovis, ei, Parmezaanse kaas", "baby gem, Caesar dressing, 'nduja croutons, anchovies, egg, Parmesan"],
+    ["Insalata burrata", "courgette, venkel, rucola, citroendressing, burrata, kerstomaat, pistachepesto, roze peper", "courgette, fennel, rocket, lemon dressing, burrata, cherry tomato, pistachio pesto, pink pepper"]
+  ]
+};
+
+// Alles wordt bewaard in de browser van de medewerker zelf.
+// progress: aantal bekeken stappen per hoofdstuk (op id), checks: afgestreepte punten van de checklist (op sleutel, bijv. "haar").
+const STORE_KEY = "pizzabakkers-welkom";
+const emptyState = () => ({ name: "", lang: "nl", progress: {}, checks: {} });
+const state = emptyState();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+  if (saved && TEXT[saved.lang]) Object.assign(state, saved);
+} catch (e) {}
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} };
 const $ = id => document.getElementById(id);
 const memmie = $("memmie"), textEl = $("text"), extraEl = $("extra"), actionsEl = $("actions");
-const TOTAL_STEPS = 20;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const chapterCard = ch =>
-  `<div class="chapter-card"><span class="chapter-label">${t(ch + "Label")}</span><h3 class="section-title">${escapeHtml(t(ch + "Title"))}</h3></div>`;
+const chapterCard = index =>
+  `<div class="chapter-card"><span class="chapter-label">${tn("chapter", index + 1)}</span><h3 class="section-title">${escapeHtml(chapterTitle(index))}</h3></div>`;
+
+function showDishes(key) {
+  const en = state.lang === "en";
+  showExtra('<dl class="dishes">' + MENU[key].map(([name, nl, enText, enName]) =>
+    `<div><dt>${escapeHtml(en && enName || name)}</dt><dd>${escapeHtml(en ? enText : nl)}</dd></div>`).join("") + "</dl>");
+}
 
 const photo = (src, caption, shape) =>
   `<figure class="photo ${shape}"><img src="${src}" alt="${escapeHtml(caption)}"><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
 
 const t = key => (TEXT[state.lang][key] || "").split("{name}").join(state.name);
-const setProgress = n => $("bar").style.width = Math.round(n / TOTAL_STEPS * 100) + "%";
+const tn = (key, n) => t(key).replace("{n}", n);
+const chapterTitle = index => TEXT[state.lang].chapters[CHAPTERS[index].id];
+function setHeader(label, percent) {
+  $("progressWrap").hidden = $("menuButton").hidden = !state.name;
+  $("menuButton").textContent = t("menu");
+  $("progressLabel").textContent = label;
+  $("bar").style.width = percent + "%";
+}
+
+// Elke keer dat je naar een ander scherm gaat, stopt het vorige gesprek van Memmie.
+let screen = 0;
 
 let skip = false;
 textEl.parentElement.addEventListener("click", e => { if (!e.target.closest("button,input")) skip = true; });
 
-function say(message) {
+function say(message, instant = false) {
+  const mine = screen;
   return new Promise(resolve => {
-    skip = false;
+    skip = instant || reducedMotion.matches;
     extraEl.innerHTML = ""; actionsEl.innerHTML = "";
     memmie.classList.add("talking");
     let i = 0;
     const tick = () => {
+      if (mine !== screen) return;
       if (skip) i = message.length;
       textEl.innerHTML = escapeHtml(message.slice(0, i)) + (i < message.length ? '<span class="caret"></span>' : "");
       if (i >= message.length) { memmie.classList.remove("talking"); resolve(); return; }
@@ -375,19 +660,106 @@ function askName() {
   });
 }
 
-async function run() {
-  state.name = ""; state.lang = "nl";
-  document.documentElement.lang = "nl";
+const storyStep = (key, i, extra) => ({ text: () => TEXT[state.lang][key][i].split("{name}").join(state.name), extra });
 
-  setProgress(0);
+const introStep = (key, index) => ({ text: () => t(key), extra: () => showExtra(chapterCard(index)) });
+const textStep = key => ({ text: () => t(key) });
+const dishStep = (key, dishes) => ({ text: () => t(key), extra: () => showDishes(dishes) });
+
+// Hoofdstukken zonder steps staan als 'binnenkort' in het hoofdmenu.
+const CHAPTERS = [
+  { id: "geschiedenis", steps: [
+    introStep("ch1Intro", 0),
+    storyStep("ch1Story", 0),
+    storyStep("ch1Story", 1),
+    storyStep("ch1Story", 2, () => showExtra(photo("haarlemmerdijk.jpg", t("ch1Caption"), "portrait"))),
+    storyStep("ch1Story", 3),
+    { text: () => t("funFact"), extra: () => showExtra(`<span class="chapter-label">${t("funFactLabel")}</span>` + photo("kookboek.jpg", t("funFactCaption"), "landscape")) }
+  ] },
+  { id: "werkdag", steps: [
+    introStep("ch2Intro", 1),
+    storyStep("ch2Story", 0),
+    storyStep("ch2Story", 1),
+    storyStep("ch2Story", 2),
+    storyStep("ch2Story", 3, () => showExtra(photo("lightspeed.webp", t("lightspeedCaption"), "logo-shot"))),
+    storyStep("ch2Story", 4),
+    storyStep("ch2Story", 5),
+    storyStep("ch2Story", 6, () => showChecklist(true))
+  ] },
+  { id: "bestelling", steps: [
+    introStep("orderIntro", 2),
+    ...TEXT.nl.orderStory.map((_, i) => storyStep("orderStory", i))
+  ] },
+  { id: "pizzas", steps: [
+    introStep("pizzaIntro", 3),
+    dishStep("pizzaClassica", "classica"),
+    dishStep("pizzaSignature1", "signature1"),
+    dishStep("pizzaSignature2", "signature2"),
+    textStep("pizzaMonth"),
+    textStep("allergyTip")
+  ] },
+  { id: "drankjes", steps: [
+    introStep("drinksIntro", 4),
+    dishStep("drinksSpritz", "spritz"),
+    dishStep("drinksZero", "zero"),
+    dishStep("drinksBubbles", "bubbles"),
+    dishStep("drinksWhite", "white"),
+    dishStep("drinksRed", "red"),
+    dishStep("drinksBeer", "beer"),
+    dishStep("drinksSoft", "soft"),
+    dishStep("drinksCoffee", "coffee"),
+    textStep("drinksAge")
+  ] },
+  { id: "desserts", steps: [
+    introStep("dessertIntro", 5),
+    dishStep("dessertTiramisu", "tiramisu"),
+    dishStep("dessertOther", "dolci"),
+    textStep("dessertTip")
+  ] },
+  { id: "voorgerechten", steps: [
+    introStep("startersIntro", 6),
+    dishStep("startersCold", "antipasti"),
+    dishStep("startersBread", "sharing"),
+    dishStep("startersSalad", "salads"),
+    textStep("allergyTip")
+  ] },
+  { id: "hygiene" },
+  { id: "gasten" }
+];
+
+const seen = c => Math.min(state.progress[c.id] || 0, c.steps.length);
+const percent = c => Math.round(seen(c) / c.steps.length * 100);
+const overall = () => {
+  const ready = CHAPTERS.filter(c => c.steps);
+  return Math.round(ready.reduce((sum, c) => sum + percent(c), 0) / ready.length);
+};
+
+const checkKeys = () => Object.keys(TEXT[state.lang].checklist);
+const checkCount = () => checkKeys().filter(k => state.checks[k]).length;
+const checkText = () => t("checklistCount").replace("{n}", checkCount()).replace("{total}", checkKeys().length);
+
+function showChecklist(withNote) {
+  showExtra(`<h3 class="section-title">${escapeHtml(t("checklistTitle"))}</h3><ul class="checklist">` +
+    Object.entries(TEXT[state.lang].checklist).map(([key, c]) =>
+      `<li><label><input type="checkbox" data-key="${key}" ${state.checks[key] ? "checked" : ""}><span>${escapeHtml(c)}</span></label></li>`).join("") +
+    `</ul><p class="check-count"><span id="checkCount">${checkText()}</span>${withNote ? ". " + escapeHtml(t("checklistNote")) : ""}</p>`);
+  extraEl.querySelectorAll(".checklist input").forEach(box => box.onchange = () => {
+    state.checks[box.dataset.key] = box.checked;
+    save();
+    $("checkCount").textContent = checkText();
+  });
+}
+
+const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
+
+async function welcome() {
+  setHeader("", 0);
   await say("Hoi! Ik ben Memmie. 👋");
   await next("Hoi Memmie!");
 
-  setProgress(1);
   await say("Welkom! Deze website is een introductie voor nieuwe werknemers van De Pizzabakkers. Ik loop de hele tijd met je mee en laat je stap voor stap zien hoe alles werkt.");
   await next("Leuk!");
 
-  setProgress(2);
   await say("Welke taal spreek je?\n(Which language do you speak?)");
   state.lang = await buttons([
     { label: "🇳🇱 Nederlands", value: "nl" },
@@ -395,62 +767,107 @@ async function run() {
   ]);
   document.documentElement.lang = state.lang;
 
-  setProgress(3);
   await say(t("askName"));
   state.name = await askName();
+  save();
 
-  setProgress(4);
   await say(t("nice"));
   await next(t("ready"));
-
-  setProgress(5);
-  await say(t("ch1Intro"));
-  showExtra(chapterCard("ch1"));
-  await next();
-
-  const story = TEXT[state.lang].ch1Story;
-  for (let i = 0; i < story.length; i++) {
-    setProgress(6 + i);
-    await say(story[i]);
-    if (i === 2) showExtra(photo("haarlemmerdijk.jpg", t("ch1Caption"), "portrait"));
-    await next();
-  }
-
-  setProgress(10);
-  await say(t("funFact"));
-  showExtra(`<span class="chapter-label">${t("funFactLabel")}</span>` + photo("kookboek.jpg", t("funFactCaption"), "landscape"));
-  await next();
-
-  setProgress(11);
-  await say(t("ch2Intro"));
-  showExtra(chapterCard("ch2"));
-  await next();
-
-  const tips = TEXT[state.lang].ch2Story;
-  for (let i = 0; i < tips.length; i++) {
-    setProgress(12 + i);
-    await say(tips[i].split("{name}").join(state.name));
-    if (i === 3) showExtra(photo("lightspeed.webp", t("lightspeedCaption"), "logo-shot"));
-    if (i === tips.length - 1) showExtra(
-      `<div class="story"><h3 class="section-title">${escapeHtml(t("checklistTitle"))}</h3><ul class="checklist">` +
-      TEXT[state.lang].checklist.map(c => `<li>${escapeHtml(c)}</li>`).join("") + "</ul></div>");
-    await next();
-  }
-
-  const DONE = 2;
-  setProgress(19);
-  await say(t("nextIntro"));
-  showExtra('<ul class="chapters">' + TEXT[state.lang].chapters.map((c, i) =>
-    `<li class="${i < DONE ? "done" : ""}"><span class="num">${i < DONE ? "✓" : i + 1}</span>${c}<span class="tag">${i < DONE ? t("done") : t("soon")}</span></li>`).join("") + "</ul>");
-  await next();
-
-  setProgress(20);
-  await say(t("end"));
-  await buttons([{ label: t("restart"), value: true, secondary: true }]);
-  run();
+  go("#menu");
 }
 
-run();
+function menuItem({ hash, icon, name, tag, bar, done }) {
+  const inner = `<span class="num" aria-hidden="true">${icon}</span><span class="name">${escapeHtml(name)}` +
+    (bar === undefined ? "" : `<span class="bar"><span style="width:${bar}%"></span></span>`) +
+    `</span><span class="tag">${escapeHtml(tag)}</span>`;
+  return "<li>" + (hash
+    ? `<a class="menu-item ${done ? "done" : ""}" href="${hash}">${inner}</a>`
+    : `<div class="menu-item locked">${inner}</div>`) + "</li>";
+}
+
+async function showMenu() {
+  setHeader(t("overall"), overall());
+  await say(t("menuIntro"), true);
+  const chapters = CHAPTERS.map((c, i) => {
+    const name = chapterTitle(i);
+    if (!c.steps) return menuItem({ icon: i + 1, name, tag: t("soon") });
+    const p = percent(c), done = p === 100;
+    return menuItem({ hash: "#hoofdstuk-" + (i + 1), icon: done ? "✓" : i + 1, name, bar: p, done, tag: done ? t("done") : p ? p + "%" : t("start") });
+  });
+  const total = checkKeys().length, checked = checkCount();
+  showExtra(
+    `<h3 class="section-title">${t("chaptersTitle")}</h3><ul class="menu">${chapters.join("")}</ul>` +
+    `<h3 class="section-title">${t("moreTitle")}</h3><ul class="menu">` +
+    menuItem({ hash: "#checklist", icon: "✓", name: t("checklistTitle"), tag: checked + "/" + total, bar: checked / total * 100, done: checked === total }) +
+    menuItem({ hash: "#quiz", icon: "?", name: t("quizTitle"), tag: t("quizSoon") }) + "</ul>");
+  const choice = await buttons([
+    { label: t("otherLanguage"), value: "lang", secondary: true },
+    { label: t("restart"), value: "restart", secondary: true }
+  ]);
+  if (choice === "lang") {
+    state.lang = state.lang === "nl" ? "en" : "nl";
+    save();
+  } else {
+    await say(t("restartAsk"), true);
+    if (await buttons([{ label: t("restartNo"), value: false }, { label: t("restartYes"), value: true, secondary: true }])) {
+      Object.assign(state, emptyState());
+      save();
+    }
+  }
+  route();
+}
+
+async function showChapter(index) {
+  const chapter = CHAPTERS[index], { id, steps } = chapter;
+  const label = tn("chapter", index + 1);
+  // Verder waar je was gebleven, of opnieuw vanaf het begin als het hoofdstuk al af is.
+  for (let i = seen(chapter) % steps.length; i < steps.length; i++) {
+    setHeader(label, Math.round(i / steps.length * 100));
+    await say(steps[i].text());
+    if (steps[i].extra) steps[i].extra();
+    await next();
+    state.progress[id] = Math.max(seen(chapter), i + 1);
+    save();
+  }
+  setHeader(label, 100);
+  await say(tn("chapterEnd", index + 1));
+  const choices = [];
+  if (CHAPTERS[index + 1]?.steps) choices.push({ label: tn("toChapter", index + 2), value: "#hoofdstuk-" + (index + 2) });
+  if (id === "werkdag") choices.push({ label: t("toChecklist"), value: "#checklist", secondary: true });
+  choices.push({ label: t("menu"), value: "#menu", secondary: choices.length > 0 });
+  go(await buttons(choices));
+}
+
+async function showChecklistPage() {
+  setHeader(t("overall"), overall());
+  await say(t("checklistIntro"), true);
+  showChecklist(false);
+  await next(t("menu"));
+  go("#menu");
+}
+
+async function showQuiz() {
+  setHeader(t("overall"), overall());
+  await say(t("quizSoon"), true);
+  showExtra(`<div class="chapter-card"><h3 class="section-title">${escapeHtml(t("quizTitle"))}</h3></div>`);
+  await next(t("menu"));
+  go("#menu");
+}
+
+function route() {
+  screen++;
+  document.documentElement.lang = state.lang;
+  scrollTo(0, 0);
+  if (!state.name) return welcome();
+  const chapter = location.hash.match(/^#hoofdstuk-(\d+)$/);
+  if (chapter && CHAPTERS[chapter[1] - 1]?.steps) return showChapter(chapter[1] - 1);
+  if (location.hash === "#checklist") return showChecklistPage();
+  if (location.hash === "#quiz") return showQuiz();
+  return showMenu();
+}
+
+addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
