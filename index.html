@@ -145,8 +145,13 @@
   .extra > .section-title { font-size: 1.7rem; margin: 0 0 10px; }
   .photo figcaption { font-size: .8rem; margin-top: 6px; opacity: .75; }
 
-  .menu { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
-  .menu:last-child { margin-bottom: 0; }
+  .home { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; }
+  .home-hero { background: var(--blue); color: var(--white); padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 56px); }
+  .home-hero h1 { font-family: var(--display); font-weight: 400; letter-spacing: .4px; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
+  .home-hero p { margin: 0; max-width: 56ch; font-size: 1.1rem; line-height: 1.55; font-weight: 400; }
+  .home h2 { font-family: var(--display); font-weight: 400; letter-spacing: .4px; font-size: 1.8rem; margin: 32px 0 12px; }
+  .menu { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+  .menu li { display: grid; }
   .menu-item {
     display: flex; align-items: center; gap: 14px; min-height: 60px;
     background: var(--white); color: var(--blue); padding: 12px 16px; font-weight: 400;
@@ -192,7 +197,7 @@
       border-width: 14px 14px 0 14px; border-color: var(--cream) transparent transparent transparent; }
     .text { font-size: 1.05rem; }
     .bubble { padding: 24px 20px; }
-    .menu-item { gap: 10px; padding: 12px 10px; }
+    .menu-item { gap: 12px; padding: 12px; }
     .menu-item .tag { max-width: 80px; font-size: .8rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -205,12 +210,19 @@
 
   <header class="header">
     <a href="#menu"><img class="logo" src="logo.png" alt="De Pizzabakkers"></a>
-    <div class="progress-wrap" id="progressWrap" hidden><span id="progressLabel"></span><div class="progress"><div id="bar"></div></div></div>
+    <div class="progress-wrap"><span id="progressLabel"></span><div class="progress"><div id="bar"></div></div></div>
     <a class="menu-button" id="menuButton" href="#menu" hidden></a>
   </header>
 
   <main class="stage">
-    <div class="scene">
+    <div class="home" id="home" hidden>
+      <div class="home-hero"><h1 id="homeTitle"></h1><p id="homeText"></p></div>
+      <div id="homeMenu"></div>
+      <h2 id="restartAsk" hidden></h2>
+      <div class="actions" id="homeActions"></div>
+    </div>
+
+    <div class="scene" id="scene" hidden>
 
       <div class="memmie" id="memmie" aria-hidden="true">
         <div class="memmie-name">Memmie</div>
@@ -292,7 +304,16 @@ const TEXT = {
     checklistIntro: "Dit is je checklist voor je eerste werkdag, {name}. Streep af wat je al hebt gedaan!",
     checklistCount: "{n} van {total} afgestreept",
     menu: "Hoofdmenu",
-    menuIntro: "Hoi {name}! Dit is je hoofdmenu. Kies een hoofdstuk of ga verder waar je was gebleven.",
+    homeTitle: "Welkom bij De Pizzabakkers",
+    homeTitleName: "Welkom, {name}!",
+    homeText: "Alles wat je moet weten voor je eerste diensten staat hier bij elkaar. Begin met de introductie van Memmie, of kies zelf een hoofdstuk.",
+    homeTextName: "Kies een hoofdstuk of ga verder waar je was gebleven.",
+    introTitle: "Introductie",
+    introName: "Maak kennis met Memmie",
+    introHello: "Hoi! Ik ben Memmie. 👋",
+    introHelloButton: "Hoi Memmie!",
+    introWelcome: "Welkom! Deze website is een introductie voor nieuwe werknemers van De Pizzabakkers. Ik loop de hele tijd met je mee en laat je stap voor stap zien hoe alles werkt.",
+    introWelcomeButton: "Leuk!",
     chaptersTitle: "Hoofdstukken",
     moreTitle: "Handig en leuk",
     chapters: {
@@ -342,7 +363,7 @@ const TEXT = {
     allergyTip: "Vraagt een gast naar allergenen of ingrediënten? Pak de allergenenkaart erbij en vraag het bij twijfel aan de keuken.",
     quizTitle: "Pizzabakkers quiz",
     quizSoon: "Wordt nog gemaakt",
-    overall: "jouw introductie",
+    overall: "jouw voortgang",
     soon: "binnenkort",
     start: "start",
     done: "gedaan",
@@ -353,7 +374,7 @@ const TEXT = {
     next: "Volgende",
     otherLanguage: "🇬🇧 English",
     restart: "Opnieuw beginnen",
-    restartAsk: "Weet je het zeker, {name}? Je naam, je voortgang en je checklist worden dan gewist.",
+    restartAsk: "Weet je het zeker? Je naam, je voortgang en je checklist worden dan gewist.",
     restartYes: "Ja, wis alles",
     restartNo: "Nee, terug"
   },
@@ -397,7 +418,16 @@ const TEXT = {
     checklistIntro: "This is your checklist for your first day, {name}. Tick off what you've already done!",
     checklistCount: "{n} of {total} ticked off",
     menu: "Main menu",
-    menuIntro: "Hi {name}! This is your main menu. Pick a chapter or continue where you left off.",
+    homeTitle: "Welcome to De Pizzabakkers",
+    homeTitleName: "Welcome, {name}!",
+    homeText: "Everything you need to know for your first shifts, all in one place. Start with Memmie's introduction, or pick a chapter yourself.",
+    homeTextName: "Pick a chapter or continue where you left off.",
+    introTitle: "Introduction",
+    introName: "Meet Memmie",
+    introHello: "Hi! I'm Memmie. 👋",
+    introHelloButton: "Hi Memmie!",
+    introWelcome: "Welcome! This website is an introduction for new employees of De Pizzabakkers. I'll be with you the whole time and show you step by step how everything works.",
+    introWelcomeButton: "Nice!",
     chaptersTitle: "Chapters",
     moreTitle: "Handy and fun",
     chapters: {
@@ -447,7 +477,7 @@ const TEXT = {
     allergyTip: "Does a guest ask about allergens or ingredients? Get the allergen card and check with the kitchen if you're not sure.",
     quizTitle: "Pizzabakkers quiz",
     quizSoon: "Still being made",
-    overall: "your introduction",
+    overall: "your progress",
     soon: "coming soon",
     start: "start",
     done: "done",
@@ -458,7 +488,7 @@ const TEXT = {
     next: "Next",
     otherLanguage: "🇳🇱 Nederlands",
     restart: "Start over",
-    restartAsk: "Are you sure, {name}? This erases your name, your progress and your checklist.",
+    restartAsk: "Are you sure? This erases your name, your progress and your checklist.",
     restartYes: "Yes, erase everything",
     restartNo: "No, go back"
   }
@@ -591,11 +621,12 @@ function showDishes(key) {
 const photo = (src, caption, shape) =>
   `<figure class="photo ${shape}"><img src="${src}" alt="${escapeHtml(caption)}"><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
 
-const t = key => (TEXT[state.lang][key] || "").split("{name}").join(state.name);
+// Zonder naam (introductie nog niet gedaan) valt ", {name}" weg uit de zin.
+const fill = text => state.name ? text.split("{name}").join(state.name) : text.replace(/,? ?\{name\}/g, "");
+const t = key => fill(TEXT[state.lang][key] || "");
 const tn = (key, n) => t(key).replace("{n}", n);
 const chapterTitle = index => TEXT[state.lang].chapters[CHAPTERS[index].id];
 function setHeader(label, percent) {
-  $("progressWrap").hidden = $("menuButton").hidden = !state.name;
   $("menuButton").textContent = t("menu");
   $("progressLabel").textContent = label;
   $("bar").style.width = percent + "%";
@@ -628,17 +659,17 @@ function say(message, instant = false) {
 
 function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
 
-function buttons(list) {
+function buttons(list, target = actionsEl) {
   return new Promise(resolve => {
-    actionsEl.innerHTML = "";
+    target.innerHTML = "";
     list.forEach(({ label, value, secondary }) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = label;
       if (secondary) b.className = "secondary";
       b.onclick = () => resolve(value);
-      actionsEl.appendChild(b);
+      target.appendChild(b);
     });
-    actionsEl.classList.add("fade-in");
+    target.classList.add("fade-in");
   });
 }
 
@@ -662,7 +693,7 @@ function askName() {
   });
 }
 
-const storyStep = (key, i, extra) => ({ text: () => TEXT[state.lang][key][i].split("{name}").join(state.name), extra });
+const storyStep = (key, i, extra) => ({ text: () => fill(TEXT[state.lang][key][i]), extra });
 
 const introStep = (key, index) => ({ text: () => t(key), extra: () => showExtra(chapterCard(index)) });
 const textStep = key => ({ text: () => t(key) });
@@ -754,28 +785,36 @@ function showChecklist(withNote) {
 
 const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
 
-async function welcome() {
-  setHeader("", 0);
-  await say("Hoi! Ik ben Memmie. 👋");
-  await next("Hoi Memmie!");
+async function showIntro() {
+  const label = t("introTitle").toLowerCase();
+  setHeader(label, 0);
+  await say(t("introHello"));
+  await next(t("introHelloButton"));
 
-  await say("Welkom! Deze website is een introductie voor nieuwe werknemers van De Pizzabakkers. Ik loop de hele tijd met je mee en laat je stap voor stap zien hoe alles werkt.");
-  await next("Leuk!");
+  setHeader(label, 20);
+  await say(t("introWelcome"));
+  await next(t("introWelcomeButton"));
 
+  setHeader(label, 40);
   await say("Welke taal spreek je?\n(Which language do you speak?)");
   state.lang = await buttons([
     { label: "🇳🇱 Nederlands", value: "nl" },
     { label: "🇬🇧 English", value: "en", secondary: true }
   ]);
   document.documentElement.lang = state.lang;
+  save();
 
+  setHeader(t("introTitle").toLowerCase(), 60);
   await say(t("askName"));
   state.name = await askName();
   save();
 
+  setHeader(t("introTitle").toLowerCase(), 100);
   await say(t("nice"));
-  await next(t("ready"));
-  go("#menu");
+  go(await buttons([
+    { label: tn("toChapter", 1), value: "#hoofdstuk-1" },
+    { label: t("ready"), value: "#menu", secondary: true }
+  ]));
 }
 
 function menuItem({ hash, icon, name, tag, bar, done }) {
@@ -789,7 +828,9 @@ function menuItem({ hash, icon, name, tag, bar, done }) {
 
 async function showMenu() {
   setHeader(t("overall"), overall());
-  await say(t("menuIntro"), true);
+  $("homeTitle").textContent = t(state.name ? "homeTitleName" : "homeTitle");
+  $("homeText").textContent = t(state.name ? "homeTextName" : "homeText");
+  $("restartAsk").hidden = true;
   const chapters = CHAPTERS.map((c, i) => {
     const name = chapterTitle(i);
     if (!c.steps) return menuItem({ icon: i + 1, name, tag: t("soon") });
@@ -797,26 +838,32 @@ async function showMenu() {
     return menuItem({ hash: "#hoofdstuk-" + (i + 1), icon: done ? "✓" : i + 1, name, bar: p, done, tag: done ? t("done") : p ? p + "%" : t("start") });
   });
   const total = checkKeys().length, checked = checkCount();
-  showExtra(
-    `<h3 class="section-title">${t("chaptersTitle")}</h3><ul class="menu">${chapters.join("")}</ul>` +
-    `<h3 class="section-title">${t("moreTitle")}</h3><ul class="menu">` +
+  const met = Boolean(state.name);
+  $("homeMenu").innerHTML =
+    `<h2>${t("introTitle")}</h2><ul class="menu">` +
+    menuItem({ hash: "#introductie", icon: met ? "✓" : "👋", name: t("introName"), tag: t(met ? "done" : "start"), bar: met ? 100 : 0, done: met }) + "</ul>" +
+    `<h2>${t("chaptersTitle")}</h2><ul class="menu">${chapters.join("")}</ul>` +
+    `<h2>${t("moreTitle")}</h2><ul class="menu">` +
     menuItem({ hash: "#checklist", icon: "✓", name: t("checklistTitle"), tag: checked + "/" + total, bar: checked / total * 100, done: checked === total }) +
-    menuItem({ hash: "#quiz", icon: "?", name: t("quizTitle"), tag: t("quizSoon") }) + "</ul>");
-  const choice = await buttons([
-    { label: t("otherLanguage"), value: "lang", secondary: true },
-    { label: t("restart"), value: "restart", secondary: true }
-  ]);
-  if (choice === "lang") {
+    menuItem({ hash: "#quiz", icon: "?", name: t("quizTitle"), tag: t("quizSoon") }) + "</ul>";
+
+  const mine = screen;
+  const started = met || checked || CHAPTERS.some(c => c.steps && seen(c));
+  const options = [{ label: t("otherLanguage"), value: "lang", secondary: true }];
+  if (started) options.push({ label: t("restart"), value: "restart", secondary: true });
+  if (await buttons(options, $("homeActions")) === "lang") {
     state.lang = state.lang === "nl" ? "en" : "nl";
     save();
   } else {
-    await say(t("restartAsk"), true);
-    if (await buttons([{ label: t("restartNo"), value: false }, { label: t("restartYes"), value: true, secondary: true }])) {
+    $("restartAsk").textContent = t("restartAsk");
+    $("restartAsk").hidden = false;
+    const sure = await buttons([{ label: t("restartNo"), value: false }, { label: t("restartYes"), value: true, secondary: true }], $("homeActions"));
+    if (sure) {
       Object.assign(state, emptyState());
       save();
     }
   }
-  route();
+  if (mine === screen) route();
 }
 
 async function showChapter(index) {
@@ -860,12 +907,12 @@ function route() {
   screen++;
   document.documentElement.lang = state.lang;
   scrollTo(0, 0);
-  if (!state.name) return welcome();
   const chapter = location.hash.match(/^#hoofdstuk-(\d+)$/);
-  if (chapter && CHAPTERS[chapter[1] - 1]?.steps) return showChapter(chapter[1] - 1);
-  if (location.hash === "#checklist") return showChecklistPage();
-  if (location.hash === "#quiz") return showQuiz();
-  return showMenu();
+  const page = { "#introductie": showIntro, "#checklist": showChecklistPage, "#quiz": showQuiz }[location.hash];
+  const show = chapter && CHAPTERS[chapter[1] - 1]?.steps ? () => showChapter(chapter[1] - 1) : page;
+  $("home").hidden = Boolean(show);
+  $("scene").hidden = $("menuButton").hidden = !show;
+  return (show || showMenu)();
 }
 
 addEventListener("hashchange", route);

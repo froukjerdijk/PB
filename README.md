@@ -1,10 +1,10 @@
 # De Pizzabakkers – introductie met Memmie
 
-Een onboardingwebsite voor nieuwe werknemers van De Pizzabakkers. Memmie begeleidt je stap voor stap:
+Een onboardingwebsite voor nieuwe werknemers van De Pizzabakkers. Memmie begeleidt je stap voor stap.
 
-1. Memmie stelt zich voor
-2. Je kiest je taal (Nederlands of Engels) en vult je naam in
-3. Je komt in het hoofdmenu, met de hoofdstukken en hoe ver je bent
+De site start op het hoofdmenu, met alle onderdelen en hoe ver je bent:
+
+   - Introductie: Memmie stelt zich voor, je kiest je taal (Nederlands of Engels) en vult je naam in
    - Hoofdstuk 1: De Pizzabakkers geschiedenis (met een fun fact over het kookboek)
    - Hoofdstuk 2: Je eerste werkdag
    - Hoofdstuk 3: Het opnemen van een bestelling
